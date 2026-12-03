@@ -526,7 +526,7 @@
       <div class="card-box hero">
         <div class="hero-icon">♠♥</div>
         <h1>RAE'S GYM CARDS</h1>
-        <p>Deal 3 cards at a time. Combine matching suits. Conquer the entire deck.</p>
+        <p>Deal 4 cards at a time. Combine matching suits. Conquer the entire deck.</p>
       </div>
 
       <button class="btn-primary btn-block" style="padding:16px; font-size:1.1rem;" onclick="openSetup()">
@@ -547,7 +547,7 @@
         <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.5;">
           • <strong>2–10</strong> = Face value reps<br>
           • <strong>J</strong> = 11 &nbsp;|&nbsp; <strong>Q</strong> = 12 &nbsp;|&nbsp; <strong>K</strong> = 13 &nbsp;|&nbsp; <strong>A</strong> = 1 reps<br>
-          • Matching suits in a 3-card deal automatically add their reps together!
+          • Matching suits in a 4-card deal automatically add their reps together!
         </p>
       </div>
     </section>
@@ -939,8 +939,8 @@
         document.getElementById('motivationText').textContent = msg;
       }
 
-      // Deal up to 3 cards
-      const count = Math.min(3, appState.deck.length);
+      // Deal up to 4 cards
+      const count = Math.min(4, appState.deck.length);
       appState.currentHand = appState.deck.splice(0, count);
 
       renderPlayScreen();

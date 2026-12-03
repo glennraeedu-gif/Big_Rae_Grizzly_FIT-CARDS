@@ -1,0 +1,25 @@
+{
+  "name": "RAE'S GYM CARDS",
+  "short_name": "RAE'S GYM",
+  "description": "Offline card-based weightlifting and bodyweight workout game.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23121212'/%3E%3Crect x='42' y='34' width='108' height='124' rx='12' fill='%23ffffff'/%3E%3Cpath d='M96 66c-9-13-28-9-28 7 0 15 28 36 28 36s28-21 28-36c0-16-19-20-28-7z' fill='%23ef4444'/%3E%3Crect x='62' y='122' width='68' height='8' rx='3' fill='%23121212'/%3E%3Crect x='54' y='114' width='9' height='24' rx='2' fill='%23ef4444'/%3E%3Crect x='129' y='114' width='9' height='24' rx='2' fill='%23ef4444'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23121212'/%3E%3Crect x='110' y='90' width='292' height='332' rx='28' fill='%23ffffff'/%3E%3Cpath d='M256 175c-25-35-75-25-75 20 0 40 75 95 75 95s75-55 75-95c0-45-50-55-75-20z' fill='%23ef4444'/%3E%3Crect x='165' y='325' width='182' height='22' rx='8' fill='%23121212'/%3E%3Crect x='145' y='305' width='24' height='62' rx='6' fill='%23ef4444'/%3E%3Crect x='343' y='305' width='24' height='62' rx='6' fill='%23ef4444'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

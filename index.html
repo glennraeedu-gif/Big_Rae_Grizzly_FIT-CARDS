@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121212" id="metaThemeColor" />
+  <title>RAE'S GYM CARDS</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23121212'/%3E%3Crect x='110' y='90' width='292' height='332' rx='28' fill='%23ffffff'/%3E%3Cpath d='M256 175c-25-35-75-25-75 20 0 40 75 95 75 95s75-55 75-95c0-45-50-55-75-20z' fill='%23ef4444'/%3E%3Crect x='165' y='325' width='182' height='22' rx='8' fill='%23121212'/%3E%3Crect x='145' y='305' width='24' height='62' rx='6' fill='%23ef4444'/%3E%3Crect x='343' y='305' width='24' height='62' rx='6' fill='%23ef4444'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #f4f4f6;
+      --surface: #ffffff;
+      --surface-2: #e9e9ef;
+      --text: #111827;
+      --text-muted: #6b7280;
+      --border: #d1d5db;
+      --accent: #ef4444;
+      --accent-fg: #ffffff;
+      --shadow: 0 4px 14px rgba(0,0,0,0.08);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #1e1e22;
+      --surface-2: #2a2a30;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #374151;
+      --shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    [data-theme="black"] {
+      --bg: #000000;
+      --surface: #0a0a0c;
+      --surface-2: #16161a;
+      --text: #ffffff;
+      --text-muted: #8e8e93;
+      --border: #26262b;
+      --shadow: 0 6px 18px rgba(0,0,0,0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Home Screen */
+    .hero {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .hero-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* Category Pills */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .cat-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 2px solid transparent;
+      padding: 14px;
+      text-align: left;
+      justify-content: flex-start;
+    }
+
+    .cat-btn.selected {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Suit Assignment Rows */
+    .suit-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .suit-row:last-child {
+      border-bottom: none;
+    }
+
+    .suit-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Play Screen */
+    .motivation-banner {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent);
+      min-height: 32px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .deck-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .dealt-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    /* Playing Card Visual Styles */
+    .playing-card {
+      aspect-ratio: 2.5 / 3.6;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      user-select: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    /* Design 1: Classic White */
+    .card-design-classic {
+      background: #ffffff;
+      color: #111827;
+      border: 2px solid #e5e7eb;
+    }
+
+    /* Design 2: Dark Slate */
+    .card-design-dark {
+      background: #1f2937;
+      color: #f9fafb;
+      border: 2px solid #374151;
+    }
+
+    /* Design 3: Bold Outline / Minimal */
+    .card-design-minimal {
+      background: var(--surface);
+      color: var(--text);
+      border: 3px solid var(--accent);
+    }
+
+    /* Design 4: Solid Color Mode (Instead of traditional cards) */
+    .card-design-color {
+      color: #ffffff;
+      border: none;
+    }
+
+    .card-corner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      font-weight: 900;
+      font-size: 1.15rem;
+      width: fit-content;
+    }
+
+    .card-corner.bottom {
+      align-self: flex-end;
+      transform: rotate(180deg);
+    }
+
+    .card-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-center-suit {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+
+    .card-center-ex {
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 100%;
+      word-wrap: break-word;
+    }
+
+    /* Combined Workout Summary Box */
+    .workout-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      padding: 12px 14px;
+      border-radius: 12px;
+      border-left: 5px solid var(--accent);
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .summary-reps {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Categories Editor */
+    .cat-editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ex-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .ex-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ex-chip button {
+      padding: 0 4px;
+      background: transparent;
+      color: #ef4444;
+      font-size: 1rem;
+      border-radius: 4px;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    /* Settings Swatches */
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .swatch {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.1);
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 8px;
+    }
+
+    .seg-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 2px solid transparent;
+      padding: 10px;
+      font-size: 0.85rem;
+    }
+
+    .seg-btn.active {
+      border-color: var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    /* Finished Screen */
+    .finish-box {
+      text-align: center;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .trophy {
+      font-size: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent)">
+        <path d="M6.5 6.5h11M6.5 17.5h11M3 10v4M21 10v4M6 8v8M18 8v8"/>
+      </svg>
+      RAE'S <span>GYM CARDS</span>
+    </div>
+    <button class="btn-secondary btn-sm" id="navHomeBtn" style="display:none;" onclick="showScreen('homeScreen')">Home</button>
+  </header>
+
+  <main>
+    <!-- 1. HOME SCREEN -->
+    <section id="homeScreen" class="screen active">
+      <div class="card-box hero">
+        <div class="hero-icon">♠♥</div>
+        <h1>RAE'S GYM CARDS</h1>
+        <p>Deal 3 cards at a time. Combine matching suits. Conquer the entire deck.</p>
+      </div>
+
+      <button class="btn-primary btn-block" style="padding:16px; font-size:1.1rem;" onclick="openSetup()">
+        Start New Workout
+      </button>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn-secondary" onclick="showScreen('categoriesScreen')">
+          Edit Categories
+        </button>
+        <button class="btn-secondary" onclick="showScreen('settingsScreen')">
+          Settings
+        </button>
+      </div>
+
+      <div class="card-box" style="margin-top:auto;">
+        <h3>How It Works</h3>
+        <p style="font-size:0.9rem; color:var(--text-muted); line-height:1.5;">
+          • <strong>2–10</strong> = Face value reps<br>
+          • <strong>J</strong> = 11 &nbsp;|&nbsp; <strong>Q</strong> = 12 &nbsp;|&nbsp; <strong>K</strong> = 13 &nbsp;|&nbsp; <strong>A</strong> = 1 reps<br>
+          • Matching suits in a 3-card deal automatically add their reps together!
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. WORKOUT SETUP SCREEN -->
+    <section id="setupScreen" class="screen">
+      <div class="card-box">
+        <h3>Step 1: Select Exercise Group</h3>
+        <div id="setupCategoryList" class="pill-grid"></div>
+      </div>
+
+      <div class="card-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">Step 2: Assign Suits</h3>
+          <button class="btn-secondary btn-sm" onclick="randomizeSuits()">🎲 Randomize All</button>
+        </div>
+        <div id="suitAssignments"></div>
+      </div>
+
+      <button class="btn-primary btn-block" style="padding:16px; font-size:1.05rem;" onclick="startWorkout()">
+        Deal First Hand →
+      </button>
+    </section>
+
+    <!-- 3. ACTIVE GAMEPLAY SCREEN -->
+    <section id="playScreen" class="screen">
+      <div class="card-box" style="padding:12px 16px;">
+        <div class="deck-stats">
+          <span id="cardsRemainingText">Cards Left: 52</span>
+          <span id="deckTotalText">0 / 52 Done</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="deckProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="motivation-banner" id="motivationText">LET'S CRUSH IT!</div>
+
+      <div class="dealt-cards-grid" id="dealtCardsContainer"></div>
+
+      <div class="card-box">
+        <h3>Your Sets To Complete</h3>
+        <div class="workout-summary" id="workoutSummary"></div>
+      </div>
+
+      <button class="btn-primary btn-block" id="nextDealBtn" style="padding:16px; font-size:1.1rem; margin-top:auto;" onclick="dealNextHand()">
+        Next Hand →
+      </button>
+    </section>
+
+    <!-- 4. FINISHED SCREEN -->
+    <section id="finishScreen" class="screen">
+      <div class="card-box finish-box">
+        <div class="trophy">🏆</div>
+        <h1 id="finishHeadline" style="color:var(--accent);">YOU DID IT!</h1>
+        <p id="finishSubtext" style="color:var(--text-muted); font-size:1rem;">
+          You cleared every single card in the deck. Beast mode complete!
+        </p>
+        <button class="btn-primary btn-block" style="padding:16px; margin-top:12px;" onclick="showScreen('homeScreen')">
+          Finished
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. CATEGORIES EDITOR SCREEN -->
+    <section id="categoriesScreen" class="screen">
+      <div class="card-box">
+        <h3>Add New Category</h3>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="newCategoryInput" placeholder="e.g., Kettlebells, Core, Cardio..." />
+          <button class="btn-primary" onclick="addNewCategory()">Add</button>
+        </div>
+      </div>
+
+      <div id="categoriesEditorList" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </section>
+
+    <!-- 6. SETTINGS SCREEN -->
+    <section id="settingsScreen" class="screen">
+      <div class="card-box">
+        <h3>Deck Size (Number of Suits)</h3>
+        <div class="seg-control" id="suitCountControl">
+          <button class="seg-btn" data-val="4" onclick="updateSetting('suitCount', 4)">4 Suits (52 Cards)</button>
+          <button class="seg-btn" data-val="6" onclick="updateSetting('suitCount', 6)">6 Suits (78 Cards)</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Card Style</h3>
+        <div class="seg-control" id="cardDesignControl">
+          <button class="seg-btn" data-val="classic" onclick="updateSetting('cardDesign', 'classic')">Classic White</button>
+          <button class="seg-btn" data-val="dark" onclick="updateSetting('cardDesign', 'dark')">Dark Slate</button>
+          <button class="seg-btn" data-val="minimal" onclick="updateSetting('cardDesign', 'minimal')">Bold Outline</button>
+          <button class="seg-btn" data-val="color" onclick="updateSetting('cardDesign', 'color')">Colors Only</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>App Theme</h3>
+        <div class="seg-control" id="themeControl">
+          <button class="seg-btn" data-val="light" onclick="updateSetting('theme', 'light')">Light</button>
+          <button class="seg-btn" data-val="dark" onclick="updateSetting('theme', 'dark')">Dark</button>
+          <button class="seg-btn" data-val="black" onclick="updateSetting('theme', 'black')">Black (OLED)</button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <h3>Highlight Color</h3>
+        <div class="swatch-row" id="accentSwatches"></div>
+      </div>
+
+      <div class="card-box">
+        <h3>Data Management</h3>
+        <button class="btn-secondary btn-block" onclick="resetDefaultExercises()">Reset Categories to Default</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ================= DEFAULT DATA ================= */
+    const DEFAULT_CATEGORIES = [
+      {
+        id: 'body_only',
+        name: 'Body Only',
+        included: true,
+        exercises: ['Burpees', 'Push-Ups', 'Air Squats', 'Lunges', 'Sit-Ups', 'Mountain Climbers', 'Jumping Jacks', 'Plank Shoulder Taps']
+      },
+      {
+        id: 'dumbbells',
+        name: 'Dumbbells',
+        included: true,
+        exercises: ['DB Goblet Squats', 'DB Shoulder Press', 'DB Bent-Over Rows', 'DB Bicep Curls', 'DB Romanian Deadlifts', 'DB Thrusters', 'DB Floor Press', 'DB Hammer Curls']
+      },
+      {
+        id: 'barbells',
+        name: 'Barbells',
+        included: true,
+        exercises: ['Barbell Back Squats', 'Barbell Deadlifts', 'Barbell Bench Press', 'Barbell Overhead Press', 'Barbell Bent Rows', 'Barbell Front Squats', 'Barbell RDL']
+      },
+      {
+        id: 'machines',
+        name: 'Machines',
+        included: true,
+        exercises: ['Leg Press', 'Lat Pulldowns', 'Seated Cable Rows', 'Chest Press Machine', 'Leg Extensions', 'Hamstring Curls', 'Cable Tricep Pushdowns', 'Pec Deck Flys']
+      }
+    ];
+
+    const SUITS_META = [
+      { id: 'hearts', symbol: '♥', name: 'Hearts', color: '#ef4444', cardBg: '#dc2626' },
+      { id: 'diamonds', symbol: '♦', name: 'Diamonds', color: '#f97316', cardBg: '#ea580c' },
+      { id: 'spades', symbol: '♠', name: 'Spades', color: '#3b82f6', cardBg: '#2563eb' },
+      { id: 'clubs', symbol: '♣', name: 'Clubs', color: '#10b981', cardBg: '#059669' },
+      { id: 'stars', symbol: '★', name: 'Stars', color: '#a855f7', cardBg: '#7e22ce' },
+      { id: 'bolts', symbol: '⚡', name: 'Bolts', color: '#eab308', cardBg: '#ca8a04' }
+    ];
+
+    const RANKS = [
+      { label: 'A', reps: 1 },
+      { label: '2', reps: 2 },
+      { label: '3', reps: 3 },
+      { label: '4', reps: 4 },
+      { label: '5', reps: 5 },
+      { label: '6', reps: 6 },
+      { label: '7', reps: 7 },
+      { label: '8', reps: 8 },
+      { label: '9', reps: 9 },
+      { label: '10', reps: 10 },
+      { label: 'J', reps: 11 },
+      { label: 'Q', reps: 12 },
+      { label: 'K', reps: 13 }
+    ];
+
+    const MOTIVATIONS = [
+      "Way to go!",
+      "Awesome work!",
+      "Keep it up!",
+      "Feel the burn!",
+      "No pain, no gain!",
+      "Unstoppable!",
+      "Crushing it!",
+      "Stay strong!",
+      "Beast mode!",
+      "You've got this!",
+      "Push through!"
+    ];
+
+    const FINISH_QUOTES = [
+      "You did it!",
+      "Congrats, deck conquered!",
+      "You were awesome!",
+      "Absolute powerhouse!",
+      "Workout complete — crushed it!"
+    ];
+
+    const ACCENT_COLORS = [
+      { hex: '#ef4444', fg: '#ffffff' }, // Red
+      { hex: '#f97316', fg: '#ffffff' }, // Orange
+      { hex: '#eab308', fg: '#111827' }, // Gold
+      { hex: '#10b981', fg: '#ffffff' }, // Emerald
+      { hex: '#06b6d4', fg: '#111827' }, // Cyan
+      { hex: '#3b82f6', fg: '#ffffff' }, // Blue
+      { hex: '#8b5cf6', fg: '#ffffff' }, // Violet
+      { hex: '#ec4899', fg: '#ffffff' }  // Pink
+    ];
+
+    /* ================= STATE ================= */
+    let appState = {
+      settings: {
+        suitCount: 4,
+        cardDesign: 'classic',
+        theme: 'dark',
+        accent: '#ef4444',
+        accentFg: '#ffffff'
+      },
+      categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+      selectedCategoryId: 'all',
+      suitExercises: {},
+      deck: [],
+      totalCards: 52,
+      currentHand: []
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('raes_gym_cards_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.settings) appState.settings = { ...appState.settings, ...parsed.settings };
+          if (parsed.categories && parsed.categories.length) appState.categories = parsed.categories;
+        }
+      } catch (e) {}
+      applyThemeAndAccent();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('raes_gym_cards_v1', JSON.stringify({
+          settings: appState.settings,
+          categories: appState.categories
+        }));
+      } catch (e) {}
+    }
+
+    /* ================= NAVIGATION ================= */
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      document.getElementById('navHomeBtn').style.display = screenId === 'homeScreen' ? 'none' : 'inline-flex';
+
+      if (screenId === 'categoriesScreen') renderCategoriesEditor();
+      if (screenId === 'settingsScreen') renderSettings();
+    }
+
+    /* ================= SETUP & SUIT ASSIGNMENT ================= */
+    function getIncludedCategories() {
+      const inc = appState.categories.filter(c => c.included && c.exercises.length > 0);
+      return inc.length ? inc : appState.categories.filter(c => c.exercises.length > 0);
+    }
+
+    function getPoolForSelectedCategory() {
+      const included = getIncludedCategories();
+      if (appState.selectedCategoryId === 'all') {
+        const allEx = included.flatMap(c => c.exercises);
+        return [...new Set(allEx)];
+      }
+      const found = included.find(c => c.id === appState.selectedCategoryId);
+      return found ? [...found.exercises] : included.flatMap(c => c.exercises);
+    }
+
+    function openSetup() {
+      const included = getIncludedCategories();
+      if (appState.selectedCategoryId !== 'all' && !included.some(c => c.id === appState.selectedCategoryId)) {
+        appState.selectedCategoryId = 'all';
+      }
+      renderSetupCategories();
+      randomizeSuits();
+      showScreen('setupScreen');
+    }
+
+    function renderSetupCategories() {
+      const container = document.getElementById('setupCategoryList');
+      const included = getIncludedCategories();
+      let html = `<button class="cat-btn ${appState.selectedCategoryId === 'all' ? 'selected' : ''}" onclick="selectSetupCategory('all')">All Included (${included.reduce((a,b)=>a+b.exercises.length,0)})</button>`;
+      included.forEach(cat => {
+        html += `<button class="cat-btn ${appState.selectedCategoryId === cat.id ? 'selected' : ''}" onclick="selectSetupCategory('${cat.id}')">${escapeHtml(cat.name)} (${cat.exercises.length})</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectSetupCategory(catId) {
+      appState.selectedCategoryId = catId;
+      renderSetupCategories();
+      randomizeSuits();
+    }
+
+    function randomizeSuits() {
+      const pool = getPoolForSelectedCategory();
+      const activeSuits = SUITS_META.slice(0, appState.settings.suitCount);
+      let shuffled = [...pool].sort(() => Math.random() - 0.5);
+
+      activeSuits.forEach((suit, idx) => {
+        if (shuffled.length === 0) shuffled = [...pool].sort(() => Math.random() - 0.5);
+        appState.suitExercises[suit.id] = shuffled.pop() || 'Burpees';
+      });
+      renderSuitAssignments();
+    }
+
+    function rerollSingleSuit(suitId) {
+      const pool = getPoolForSelectedCategory();
+      const current = appState.suitExercises[suitId];
+      const candidates = pool.filter(e => e !== current);
+      const pickFrom = candidates.length ? candidates : pool;
+      appState.suitExercises[suitId] = pickFrom[Math.floor(Math.random() * pickFrom.length)] || 'Burpees';
+      renderSuitAssignments();
+    }
+
+    function onSuitSelectChange(suitId, val) {
+      appState.suitExercises[suitId] = val;
+    }
+
+    function renderSuitAssignments() {
+      const container = document.getElementById('suitAssignments');
+      const activeSuits = SUITS_META.slice(0, appState.settings.suitCount);
+      const pool = getPoolForSelectedCategory();
+
+      container.innerHTML = activeSuits.map(suit => {
+        const selectedEx = appState.suitExercises[suit.id] || pool[0] || 'Burpees';
+        const optionsHtml = pool.map(ex =>
+          `<option value="${escapeHtml(ex)}" ${ex === selectedEx ? 'selected' : ''}>${escapeHtml(ex)}</option>`
+        ).join('');
+
+        return `
+          <div class="suit-row">
+            <div class="suit-badge" style="color:${suit.color}">${suit.symbol}</div>
+            <select onchange="onSuitSelectChange('${suit.id}', this.value)">
+              ${optionsHtml}
+            </select>
+            <button class="btn-secondary btn-sm" title="Reroll Exercise" onclick="rerollSingleSuit('${suit.id}')">↻</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ================= GAMEPLAY ================= */
+    function buildDeck() {
+      const activeSuits = SUITS_META.slice(0, appState.settings.suitCount);
+      const deck = [];
+      activeSuits.forEach(suit => {
+        RANKS.forEach(rank => {
+          deck.push({
+            suitId: suit.id,
+            symbol: suit.symbol,
+            suitName: suit.name,
+            color: suit.color,
+            cardBg: suit.cardBg,
+            rank: rank.label,
+            reps: rank.reps
+          });
+        });
+      });
+      // Fisher-Yates shuffle
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck;
+    }
+
+    function startWorkout() {
+      appState.deck = buildDeck();
+      appState.totalCards = appState.deck.length;
+      showScreen('playScreen');
+      dealNextHand(true);
+    }
+
+    function dealNextHand(isFirst = false) {
+      if (appState.deck.length === 0) {
+        const quote = FINISH_QUOTES[Math.floor(Math.random() * FINISH_QUOTES.length)];
+        document.getElementById('finishHeadline').textContent = quote;
+        showScreen('finishScreen');
+        return;
+      }
+
+      // Motivation text above cards
+      if (isFirst) {
+        document.getElementById('motivationText').textContent = "LET'S GET STARTED!";
+      } else {
+        const msg = MOTIVATIONS[Math.floor(Math.random() * MOTIVATIONS.length)];
+        document.getElementById('motivationText').textContent = msg;
+      }
+
+      // Deal up to 3 cards
+      const count = Math.min(3, appState.deck.length);
+      appState.currentHand = appState.deck.splice(0, count);
+
+      renderPlayScreen();
+    }
+
+    function renderPlayScreen() {
+      const remaining = appState.deck.length;
+      const done = appState.totalCards - remaining;
+      const pct = Math.round((done / appState.totalCards) * 100);
+
+      document.getElementById('cardsRemainingText').textContent = `Cards Left in Deck: ${remaining}`;
+      document.getElementById('deckTotalText').textContent = `${done} / ${appState.totalCards} Dealt`;
+      document.getElementById('deckProgressFill').style.width = `${pct}%`;
+
+      const nextBtn = document.getElementById('nextDealBtn');
+      nextBtn.textContent = remaining === 0 ? 'Finish Workout 🎉' : 'Next Hand →';
+
+      // Render cards
+      const cardsGrid = document.getElementById('dealtCardsContainer');
+      const design = appState.settings.cardDesign;
+
+      cardsGrid.innerHTML = appState.currentHand.map(card => {
+        const exName = appState.suitExercises[card.suitId] || 'Exercise';
+        if (design === 'color') {
+          return `
+            <div class="playing-card card-design-color" style="background:${card.cardBg};">
+              <div class="card-corner">
+                <span>${card.rank}</span>
+              </div>
+              <div class="card-center">
+                <div style="font-size:1.8rem; font-weight:900;">${card.reps}</div>
+                <div class="card-center-ex">${escapeHtml(exName)}</div>
+              </div>
+              <div class="card-corner bottom">
+                <span>${card.rank}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const suitColorStyle = (card.suitId === 'spades' && design === 'dark') ? '#93c5fd' : card.color;
+        return `
+          <div class="playing-card card-design-${design}">
+            <div class="card-corner" style="color:${suitColorStyle}">
+              <span>${card.rank}</span>
+              <span style="font-size:0.95rem;">${card.symbol}</span>
+            </div>
+            <div class="card-center">
+              <div class="card-center-suit" style="color:${suitColorStyle}">${card.symbol}</div>
+              <div class="card-center-ex">${escapeHtml(exName)}</div>
+            </div>
+            <div class="card-corner bottom" style="color:${suitColorStyle}">
+              <span>${card.rank}</span>
+              <span style="font-size:0.95rem;">${card.symbol}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Combine reps for matching suits
+      const combined = {};
+      appState.currentHand.forEach(card => {
+        if (!combined[card.suitId]) {
+          combined[card.suitId] = {
+            suitId: card.suitId,
+            symbol: card.symbol,
+            color: card.color,
+            exercise: appState.suitExercises[card.suitId] || 'Exercise',
+            totalReps: 0,
+            breakdown: []
+          };
+        }
+        combined[card.suitId].totalReps += card.reps;
+        combined[card.suitId].breakdown.push(card.reps);
+      });
+
+      const summaryContainer = document.getElementById('workoutSummary');
+      summaryContainer.innerHTML = Object.values(combined).map(item => {
+        const multiNote = item.breakdown.length > 1 ? ` <span style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">(${item.breakdown.join(' + ')})</span>` : '';
+        return `
+          <div class="summary-item" style="border-left-color:${item.color}">
+            <div class="summary-left">
+              <span style="color:${item.color}; font-size:1.3rem;">${item.symbol}</span>
+              <span>${escapeHtml(item.exercise)}</span>
+            </div>
+            <div class="summary-reps">${item.totalReps} reps${multiNote}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ================= CATEGORIES EDITOR ================= */
+    function renderCategoriesEditor() {
+      const container = document.getElementById('categoriesEditorList');
+      container.innerHTML = appState.categories.map((cat, idx) => {
+        const chipsHtml = cat.exercises.map((ex, exIdx) => `
+          <span class="ex-chip">
+            ${escapeHtml(ex)}
+            <button title="Remove" onclick="removeExercise(${idx}, ${exIdx})">×</button>
+          </span>
+        `).join('');
+
+        return `
+          <div class="card-box">
+            <div class="cat-editor-header">
+              <label class="toggle-label">
+                <input type="checkbox" ${cat.included ? 'checked' : ''} onchange="toggleCategoryIncluded(${idx}, this.checked)" />
+                <span style="font-size:1.05rem;">${escapeHtml(cat.name)}</span>
+              </label>
+              ${cat.id.startsWith('custom_') ? `<button class="btn-secondary btn-sm" style="color:#ef4444;" onclick="deleteCategory(${idx})">Delete</button>` : ''}
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="addExInput_${idx}" placeholder="Add exercise to ${escapeHtml(cat.name)}..." onkeydown="if(event.key==='Enter') addExerciseToCategory(${idx})" />
+              <button class="btn-secondary btn-sm" onclick="addExerciseToCategory(${idx})">+ Add</button>
+            </div>
+            <div class="ex-chip-list">${chipsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCategoryIncluded(idx, checked) {
+      appState.categories[idx].included = checked;
+      saveState();
+    }
+
+    function addNewCategory() {
+      const input = document.getElementById('newCategoryInput');
+      const name = input.value.trim();
+      if (!name) return;
+      appState.categories.push({
+        id: 'custom_' + Date.now(),
+        name,
+        included: true,
+        exercises: ['Exercise 1']
+      });
+      input.value = '';
+      saveState();
+      renderCategoriesEditor();
+    }
+
+    function deleteCategory(idx) {
+      appState.categories.splice(idx, 1);
+      saveState();
+      renderCategoriesEditor();
+    }
+
+    function addExerciseToCategory(catIdx) {
+      const input = document.getElementById(`addExInput_${catIdx}`);
+      const val = input.value.trim();
+      if (!val) return;
+      if (!appState.categories[catIdx].exercises.includes(val)) {
+        appState.categories[catIdx].exercises.push(val);
+        saveState();
+        renderCategoriesEditor();
+      }
+    }
+
+    function removeExercise(catIdx, exIdx) {
+      if (appState.categories[catIdx].exercises.length <= 1) return;
+      appState.categories[catIdx].exercises.splice(exIdx, 1);
+      saveState();
+      renderCategoriesEditor();
+    }
+
+    function resetDefaultExercises() {
+      appState.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+      saveState();
+      alert('Categories restored to defaults!');
+    }
+
+    /* ================= SETTINGS & THEMING ================= */
+    function renderSettings() {
+      document.querySelectorAll('#suitCountControl .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.val) === appState.settings.suitCount);
+      });
+      document.querySelectorAll('#cardDesignControl .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === appState.settings.cardDesign);
+      });
+      document.querySelectorAll('#themeControl .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === appState.settings.theme);
+      });
+
+      const swatchRow = document.getElementById('accentSwatches');
+      swatchRow.innerHTML = ACCENT_COLORS.map(c => `
+        <div class="swatch ${c.hex === appState.settings.accent ? 'active' : ''}"
+             style="background:${c.hex}"
+             onclick="updateAccent('${c.hex}', '${c.fg}')"></div>
+      `).join('');
+    }
+
+    function updateSetting(key, val) {
+      appState.settings[key] = val;
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+    }
+
+    function updateAccent(hex, fg) {
+      appState.settings.accent = hex;
+      appState.settings.accentFg = fg;
+      saveState();
+      applyThemeAndAccent();
+      renderSettings();
+    }
+
+    function applyThemeAndAccent() {
+      const { theme, accent, accentFg } = appState.settings;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.setProperty('--accent', accent);
+      document.documentElement.style.setProperty('--accent-fg', accentFg);
+      const themeColors = { light: '#f4f4f6', dark: '#121212', black: '#000000' };
+      document.getElementById('metaThemeColor').setAttribute('content', themeColors[theme] || '#121212');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    /* ================= INIT & SERVICE WORKER ================= */
+    loadState();
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

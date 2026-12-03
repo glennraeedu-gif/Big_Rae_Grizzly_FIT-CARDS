@@ -1,4 +1,4 @@
-const CACHE_NAME = 'raes-gym-cards-v1';
+const CACHE_NAME = 'raes-gym-cards-v2';
 const ASSETS = [
   './',
   './index.html',
